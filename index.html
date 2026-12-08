@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Sammle deine Spiele in persönlichen, farbigen Spielkisten.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Spielekisten">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>SpielekistenPatricia</title>
+</head>
+<body>
+  <main class="shell">
+	<p class="notice" id="app-notice" role="status" hidden></p>
+
+	<section class="home-view" id="home-view" aria-labelledby="welcome-title">
+	  <div class="page-heading">
+		<div>
+		  <p class="eyebrow">DEINE SAMMLUNG</p>
+		  <h1 id="welcome-title">SpielekistenPatricia</h1>
+		  <p class="intro">Ein Platz für jedes Spiel. Erstelle deine erste Kiste und sortiere deine Spiele ganz nach deinem Geschmack.</p>
+		</div>
+		<button class="install-button" id="install-button" type="button" hidden>App installieren</button>
+	  </div>
+	  <div class="collection-tools">
+		<label class="visually-hidden" for="game-search">Spiel in deinen Kisten suchen</label>
+		<input class="search-input" id="game-search" type="search" placeholder="Spiel suchen …" autocomplete="off">
+		<div class="data-actions" aria-label="Datensicherung">
+		  <button class="secondary-button" id="export-button" type="button">Daten exportieren</button>
+		  <button class="secondary-button" id="import-button" type="button">Daten importieren</button>
+		  <input class="visually-hidden" id="import-file" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true">
+		</div>
+	  </div>
+	  <p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+	  <div class="boxes-grid" id="boxes-grid" aria-label="Deine Spielkisten"></div>
+	</section>
+
+	<section class="box-view" id="box-view" aria-labelledby="box-title" hidden>
+	  <button class="back-button" id="back-button" type="button"><span aria-hidden="true">←</span> Alle Kisten</button>
+	  <div class="box-heading">
+		<span class="box-large-icon" id="box-large-icon" aria-hidden="true"></span>
+		<div class="box-title-content">
+		  <p class="eyebrow">DEINE SPIELKISTE</p>
+		  <h1 id="box-title"></h1>
+		  <p class="intro" id="box-count"></p>
+		  <button class="secondary-button edit-box-button" id="edit-box-button" type="button">Kiste bearbeiten</button>
+		</div>
+	  </div>
+	  <form class="game-form" id="game-form">
+		<label class="visually-hidden" for="game-name">Name des Spiels</label>
+		<input id="game-name" name="gameName" type="text" maxlength="80" placeholder="Name eines Spiels …" required autocomplete="off">
+		<button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Spiel hinzufügen</button>
+	  </form>
+	  <ul class="games-list" id="games-list" aria-label="Spiele in dieser Kiste"></ul>
+	</section>
+
+	<footer>
+	  <span>Deine Kisten werden auf diesem Gerät gespeichert.</span>
+	  <span class="footer-dot" aria-hidden="true">✳</span>
+	</footer>
+
+	<dialog class="import-dialog" id="import-dialog" aria-labelledby="import-dialog-title">
+	  <div class="import-dialog-content">
+		<div class="dialog-heading">
+		  <div>
+			<p class="eyebrow">DATEN ABGLEICHEN</p>
+			<h2 id="import-dialog-title">Importvorschau</h2>
+		  </div>
+		  <button class="close-button" id="close-import-dialog" type="button" aria-label="Schließen">×</button>
+		</div>
+		<p class="import-summary" id="import-summary" role="status"></p>
+		<p class="import-warning">Beim Übernehmen werden deine aktuell gespeicherten Kisten und Spiele ersetzt.</p>
+		<ul class="import-differences" id="import-differences" aria-label="Alle Unterschiede"></ul>
+		<div class="dialog-actions">
+		  <button class="secondary-button" id="cancel-import" type="button">Abbrechen</button>
+		  <button class="primary-button" id="confirm-import" type="button">Sicherung übernehmen</button>
+		</div>
+	  </div>
+	</dialog>
+
+	<dialog class="create-dialog" id="edit-box-dialog" aria-labelledby="edit-box-dialog-title">
+	  <form id="edit-box-form">
+		<div class="dialog-heading">
+		  <div>
+			<p class="eyebrow">KISTE ANPASSEN</p>
+			<h2 id="edit-box-dialog-title">Kiste bearbeiten</h2>
+		  </div>
+		  <button class="close-button" id="close-edit-box-dialog" type="button" aria-label="Schließen">×</button>
+		</div>
+		<label class="field-label" for="edit-box-name">Name der Kiste</label>
+		<input class="text-input" id="edit-box-name" name="boxName" type="text" maxlength="40" required autocomplete="off">
+		<label class="field-label color-label" for="edit-box-color">Farbe für dein Kisten-Icon</label>
+		<div class="color-picker-row">
+		  <input id="edit-box-color" name="boxColor" type="color" aria-label="Kistenfarbe auswählen">
+		  <span>Wähle deine Lieblingsfarbe</span>
+		</div>
+		<div class="dialog-actions">
+		  <button class="secondary-button" id="cancel-edit-box" type="button">Abbrechen</button>
+		  <button class="primary-button" type="submit">Änderungen speichern</button>
+		</div>
+	  </form>
+	</dialog>
+
+	<dialog class="create-dialog" id="create-dialog" aria-labelledby="dialog-title">
+	  <form id="box-form">
+		<div class="dialog-heading">
+		  <div>
+			<p class="eyebrow">NEUE SAMMLUNG</p>
+			<h2 id="dialog-title">Kiste erstellen</h2>
+		  </div>
+		  <button class="close-button" id="close-dialog" type="button" aria-label="Schließen">×</button>
+		</div>
+		<label class="field-label" for="box-name">Name der Kiste</label>
+		<input class="text-input" id="box-name" name="boxName" type="text" maxlength="40" placeholder="z. B. Brettspiele" required autocomplete="off">
+		<label class="field-label color-label" for="box-color">Farbe für dein Kisten-Icon</label>
+		<div class="color-picker-row">
+		  <input id="box-color" name="boxColor" type="color" value="#9bf0c4" aria-label="Kistenfarbe auswählen">
+		  <span>Wähle deine Lieblingsfarbe</span>
+		</div>
+		<div class="dialog-actions">
+		  <button class="secondary-button" id="cancel-dialog" type="button">Abbrechen</button>
+		  <button class="primary-button" type="submit">Kiste erstellen</button>
+		</div>
+	  </form>
+	</dialog>
+
+	<p class="install-hint" id="install-hint" hidden>Auf iPhone oder iPad: In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.</p>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>

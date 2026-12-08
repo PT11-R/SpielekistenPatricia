@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="green-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7ff70"/><stop offset="1" stop-color="#86c919"/></linearGradient>
+    <linearGradient id="green-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94d92d"/><stop offset="1" stop-color="#5eaa12"/></linearGradient>
+    <linearGradient id="green-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#82c51b"/><stop offset="1" stop-color="#438c0b"/></linearGradient>
+    <linearGradient id="orange-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d16"/></linearGradient>
+    <linearGradient id="orange-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffac19"/><stop offset="1" stop-color="#ed7000"/></linearGradient>
+    <linearGradient id="orange-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f58a08"/><stop offset="1" stop-color="#c84c00"/></linearGradient>
+    <linearGradient id="red-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8585"/><stop offset="1" stop-color="#ed202f"/></linearGradient>
+    <linearGradient id="red-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ed2434"/><stop offset="1" stop-color="#bd1026"/></linearGradient>
+    <linearGradient id="red-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9182b"/><stop offset="1" stop-color="#950c20"/></linearGradient>
+    <linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ed8ff"/><stop offset="1" stop-color="#1679df"/></linearGradient>
+    <linearGradient id="blue-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#197ddb"/><stop offset="1" stop-color="#064da9"/></linearGradient>
+    <linearGradient id="blue-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0861bf"/><stop offset="1" stop-color="#073781"/></linearGradient>
+    <radialGradient id="pip" cx="35%" cy="28%"><stop stop-color="#fff"/><stop offset=".72" stop-color="#f2f4f7"/><stop offset="1" stop-color="#c9ced6"/></radialGradient>
+    <filter id="shadow" x="-35%" y="-30%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="die-shape" stroke="#ffffff" stroke-opacity=".2" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M80 5 155 42 80 79 5 42Z" fill="var(--top)"/>
+      <path d="M5 42 80 79V158L5 121Z" fill="var(--left)"/>
+      <path d="M155 42 80 79V158L155 121Z" fill="var(--right)"/>
+      <path d="M29 36 80 11 131 36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="top-pips" fill="url(#pip)">
+      <ellipse cx="62" cy="30" rx="8" ry="5.5" transform="rotate(25 62 30)"/>
+      <ellipse cx="98" cy="30" rx="8" ry="5.5" transform="rotate(-25 98 30)"/>
+      <ellipse cx="80" cy="39" rx="8" ry="5.5"/>
+      <ellipse cx="62" cy="48" rx="8" ry="5.5" transform="rotate(-25 62 48)"/>
+      <ellipse cx="98" cy="48" rx="8" ry="5.5" transform="rotate(25 98 48)"/>
+    </g>
+    <g id="side-pips" fill="url(#pip)">
+      <ellipse cx="35" cy="58" rx="6" ry="8" transform="rotate(-28 35 58)"/>
+      <ellipse cx="61" cy="72" rx="6" ry="8" transform="rotate(-28 61 72)"/>
+      <ellipse cx="35" cy="103" rx="6" ry="8" transform="rotate(-28 35 103)"/>
+      <ellipse cx="125" cy="72" rx="6" ry="8" transform="rotate(28 125 72)"/>
+      <ellipse cx="99" cy="86" rx="6" ry="8" transform="rotate(28 99 86)"/>
+      <ellipse cx="125" cy="112" rx="6" ry="8" transform="rotate(28 125 112)"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#fff"/>
+  <g filter="url(#shadow)" style="--top:url(#green-top);--left:url(#green-left);--right:url(#green-right)" transform="translate(5 104) rotate(-10 80 80) scale(1.05)">
+    <use href="#die-shape"/><use href="#top-pips"/><use href="#side-pips"/>
+  </g>
+  <g filter="url(#shadow)" style="--top:url(#orange-top);--left:url(#orange-left);--right:url(#orange-right)" transform="translate(171 20) rotate(8 80 80) scale(1.05)">
+    <use href="#die-shape"/><use href="#top-pips"/><use href="#side-pips"/>
+  </g>
+  <g filter="url(#shadow)" style="--top:url(#red-top);--left:url(#red-left);--right:url(#red-right)" transform="translate(310 128) rotate(-7 80 80) scale(.98)">
+    <use href="#die-shape"/><use href="#top-pips"/><use href="#side-pips"/>
+  </g>
+  <g filter="url(#shadow)" style="--top:url(#blue-top);--left:url(#blue-left);--right:url(#blue-right)" transform="translate(163 292) rotate(9 80 80) scale(1.03)">
+    <use href="#die-shape"/><use href="#top-pips"/><use href="#side-pips"/>
+  </g>
+</svg>
