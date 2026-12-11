@@ -1,15 +1,16 @@
-const CACHE_NAME = 'pwa-starter-v11';
+const CACHE_NAME = 'pwa-starter-v12';
+const APP_BASE = self.registration.scope;
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/apple-touch-icon.png',
-  '/icon-192.png',
-  '/icon-512.png'
-];
+  './',
+  'index.html',
+  'styles.css',
+  'app.js',
+  'manifest.webmanifest',
+  'icon.svg',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png'
+].map((path) => new URL(path, APP_BASE).href);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -41,11 +42,11 @@ self.addEventListener('fetch', (event) => {
 		.then((response) => {
 		  if (response.ok) {
 			const copy = response.clone();
-			caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+			caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
 		  }
 		  return response;
 		})
-		.catch(async () => (await caches.match(request)) || caches.match('/index.html'))
+		.catch(async () => (await caches.match(request)) || caches.match(APP_BASE) || caches.match(new URL('index.html', APP_BASE).href))
 	);
 	return;
   }
