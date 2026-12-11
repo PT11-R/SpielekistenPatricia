@@ -32,4 +32,4 @@ Dann `http://localhost:8000` im Browser öffnen.
 - `app.js`: Installationshinweis und App-Interaktionen
 - `manifest.webmanifest`: App-Name und Startverhalten
 - `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: Würfel-App-Symbole für Browser, Android und iPhone/iPad
-- `service-worker.js`: Offline-App-Shell; bei größeren Änderungen die Cache-Version (`pwa-starter-v12`) erhöhen
+- `service-worker.js`: Offline-App-Shell; bei größeren Änderungen die Cache-Version (`pwa-starter-v13`) erhöhen

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pwa-starter-v12';
+const CACHE_NAME = 'pwa-starter-v13';
 const APP_BASE = self.registration.scope;
 const APP_SHELL = [
   './',

@@ -263,9 +263,23 @@ footer {
 .color-swatches { display: grid; grid-template-columns: repeat(6, 38px); gap: 12px; padding: 4px; }
 .color-swatch { width: 36px; height: 36px; padding: 0; border: 2px solid #ffffff35; border-radius: 50%; cursor: pointer; }
 .color-swatch[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 3px; }
-.color-swatch:focus-visible, .custom-color-option:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
-.custom-color-option { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; cursor: pointer; }
-.custom-color-option input { width: 42px; height: 36px; padding: 3px; border: 1px solid #ffffff24; border-radius: 9px; background: #101827; cursor: pointer; }
+.color-swatch:focus-visible, .custom-color-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.custom-color-option { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 12px 4px 4px; border: 1px solid #ffffff24; border-radius: 24px; background: #ffffff08; color: #f5f7fb; cursor: pointer; font: inherit; }
+.custom-color-preview { width: 32px; height: 32px; border: 2px solid #ffffff50; border-radius: 50%; }
+.color-dialog { width: min(100% - 24px, 560px); max-height: min(88vh, 760px); padding: 20px; border: 1px solid #ffffff20; border-radius: 28px; background: #17191f; color: #f5f7fb; box-shadow: 0 24px 80px #000b; }
+.color-dialog::backdrop { background: #080d16c9; backdrop-filter: blur(5px); }
+.color-dialog-content { display: flex; flex-direction: column; }
+.color-dialog-heading { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px; margin-bottom: 20px; }
+.color-dialog-heading .close-button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.8rem; }
+.color-dialog-heading h2 { margin: 0; font-size: 1.25rem; text-align: center; }
+.color-grid-label { margin: 0 0 10px; color: var(--muted); font-size: 0.85rem; }
+.custom-color-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; overflow: hidden; border-radius: 18px; touch-action: manipulation; }
+.custom-color-grid button { min-width: 0; min-height: 32px; padding: 0; border: 1px solid #ffffff20; cursor: pointer; }
+.custom-color-grid button[aria-pressed="true"] { z-index: 1; outline: 3px solid #fff; outline-offset: -4px; }
+.custom-color-grid button:focus-visible { z-index: 2; outline: 3px solid var(--accent); outline-offset: -3px; }
+.color-dialog-selection { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff20; color: var(--muted); font-size: 0.9rem; }
+.color-dialog-preview { width: 56px; height: 56px; border: 2px solid #ffffff45; border-radius: 16px; }
+.color-dialog .dialog-actions { margin-top: 18px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 32px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 footer { margin-top: auto; }
@@ -290,6 +304,10 @@ footer { margin-top: auto; }
   .game-form .primary-button { width: 100%; }
   .create-dialog { padding: 22px; }
   .color-swatches { grid-template-columns: repeat(4, 38px); }
+  .color-dialog { padding: 14px; border-radius: 24px; }
+  .custom-color-grid button { min-height: 28px; }
+  .color-dialog .dialog-actions { flex-direction: column-reverse; }
+  .color-dialog .dialog-actions button { width: 100%; }
   footer { align-items: flex-start; padding-top: 20px; }
 }
 

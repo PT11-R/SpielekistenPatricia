@@ -21,6 +21,10 @@ const editBoxDialog = document.querySelector('#edit-box-dialog');
 const editBoxForm = document.querySelector('#edit-box-form');
 const editBoxNameInput = document.querySelector('#edit-box-name');
 const editBoxColorInput = document.querySelector('#edit-box-color');
+const colorDialog = document.querySelector('#color-dialog');
+const customColorGrid = document.querySelector('#custom-color-grid');
+const colorDialogPreview = document.querySelector('#color-dialog-preview');
+const colorDialogValue = document.querySelector('#color-dialog-value');
 const gameForm = document.querySelector('#game-form');
 const gameNameInput = document.querySelector('#game-name');
 const gamesList = document.querySelector('#games-list');
@@ -28,6 +32,8 @@ let installPrompt;
 let boxes = loadBoxes();
 let currentBoxId;
 let pendingImportBoxes;
+let activeColorInput;
+let selectedDialogColor;
 
 const BOX_COLORS = [
   { name: 'Mint', value: '#9bf0c4' },
@@ -44,12 +50,73 @@ const BOX_COLORS = [
   { name: 'Grau', value: '#a8b1c2' }
 ];
 
+function hslToHex(hue, saturation, lightness) {
+  const normalizedSaturation = saturation / 100;
+  const normalizedLightness = lightness / 100;
+  const chroma = (1 - Math.abs(2 * normalizedLightness - 1)) * normalizedSaturation;
+  const secondary = chroma * (1 - Math.abs((hue / 60) % 2 - 1));
+  const offset = normalizedLightness - chroma / 2;
+  let rgb;
+
+  if (hue < 60) rgb = [chroma, secondary, 0];
+  else if (hue < 120) rgb = [secondary, chroma, 0];
+  else if (hue < 180) rgb = [0, chroma, secondary];
+  else if (hue < 240) rgb = [0, secondary, chroma];
+  else if (hue < 300) rgb = [secondary, 0, chroma];
+  else rgb = [chroma, 0, secondary];
+
+  return `#${rgb.map((value) => Math.round((value + offset) * 255).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function buildCustomColorGrid() {
+  const colors = [];
+  for (let column = 0; column < 12; column += 1) {
+    const gray = Math.round(255 - (column * 255) / 11).toString(16).padStart(2, '0');
+    colors.push({ name: `Grau ${column + 1}`, value: `#${gray}${gray}${gray}` });
+  }
+
+  const lightnessLevels = [18, 26, 34, 42, 50, 58, 66, 74, 82];
+  for (const lightness of lightnessLevels) {
+    for (let column = 0; column < 12; column += 1) {
+      const hue = column * 30;
+      colors.push({ name: `Farbton ${hue} Grad, Helligkeit ${lightness} Prozent`, value: hslToHex(hue, 85, lightness) });
+    }
+  }
+
+  for (const color of colors) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.color = color.value;
+    button.style.backgroundColor = color.value;
+    button.setAttribute('aria-label', color.name);
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      selectedDialogColor = color.value;
+      updateCustomColorSelection();
+    });
+    customColorGrid.append(button);
+  }
+}
+
+function updateCustomColorSelection() {
+  const buttons = customColorGrid.querySelectorAll('button');
+  buttons.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.color === selectedDialogColor));
+  });
+  colorDialogPreview.style.backgroundColor = selectedDialogColor;
+  colorDialogValue.textContent = selectedDialogColor.toUpperCase();
+}
+
 function initializeColorPicker(input) {
-  const swatches = input.closest('.color-picker-row').querySelector('.color-swatches');
+  const row = input.closest('.color-picker-row');
+  const swatches = row.querySelector('.color-swatches');
+  const customButton = row.querySelector('.custom-color-option');
+  const customPreview = row.querySelector('.custom-color-preview');
   const buttons = BOX_COLORS.map((color) => {
     const button = document.createElement('button');
     button.className = 'color-swatch';
     button.type = 'button';
+    button.dataset.color = color.value;
     button.style.backgroundColor = color.value;
     button.setAttribute('aria-label', color.name);
     button.setAttribute('aria-pressed', 'false');
@@ -65,16 +132,26 @@ function initializeColorPicker(input) {
     for (const { button, color } of buttons) {
       button.setAttribute('aria-pressed', String(input.value.toLowerCase() === color.value));
     }
+    customPreview.style.backgroundColor = input.value;
   }
 
   input.addEventListener('input', updateSelectedColor);
   input.addEventListener('change', updateSelectedColor);
+  customButton.addEventListener('click', () => {
+    activeColorInput = input;
+    selectedDialogColor = input.value;
+    updateCustomColorSelection();
+    colorDialog.showModal();
+  });
+
   updateSelectedColor();
   return (value) => {
     input.value = value;
     updateSelectedColor();
   };
 }
+
+buildCustomColorGrid();
 
 const setCreateBoxColor = initializeColorPicker(boxColorInput);
 const setEditBoxColor = initializeColorPicker(editBoxColorInput);
@@ -516,6 +593,15 @@ editBoxForm.addEventListener('submit', (event) => {
 });
 document.querySelector('#cancel-edit-box').addEventListener('click', () => editBoxDialog.close());
 document.querySelector('#close-edit-box-dialog').addEventListener('click', () => editBoxDialog.close());
+document.querySelector('#close-color-dialog').addEventListener('click', () => colorDialog.close());
+document.querySelector('#cancel-color-dialog').addEventListener('click', () => colorDialog.close());
+document.querySelector('#apply-color-dialog').addEventListener('click', () => {
+  if (!activeColorInput) return;
+
+  activeColorInput.value = selectedDialogColor;
+  activeColorInput.dispatchEvent(new Event('input', { bubbles: true }));
+  colorDialog.close();
+});
 document.querySelector('#back-button').addEventListener('click', () => {
   currentBoxId = undefined;
   boxView.hidden = true;

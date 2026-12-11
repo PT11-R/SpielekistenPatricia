@@ -97,10 +97,11 @@
 		<p class="field-label color-label">Farbe für dein Kisten-Icon</p>
 		<div class="color-picker-row">
 		  <div class="color-swatches" role="group" aria-label="Vordefinierte Kistenfarben"></div>
-		  <label class="custom-color-option">
-			<input id="edit-box-color" name="boxColor" type="color">
+		  <input id="edit-box-color" name="boxColor" type="hidden" value="#9bf0c4">
+		  <button class="custom-color-option" type="button" aria-label="Eigene Farbe auswählen">
+			<span class="custom-color-preview" aria-hidden="true"></span>
 			<span>Eigene Farbe</span>
-		  </label>
+		  </button>
 		</div>
 		<div class="dialog-actions">
 		  <button class="secondary-button" id="cancel-edit-box" type="button">Abbrechen</button>
@@ -123,16 +124,37 @@
 		<p class="field-label color-label">Farbe für dein Kisten-Icon</p>
 		<div class="color-picker-row">
 		  <div class="color-swatches" role="group" aria-label="Vordefinierte Kistenfarben"></div>
-		  <label class="custom-color-option">
-			<input id="box-color" name="boxColor" type="color" value="#9bf0c4">
+		  <input id="box-color" name="boxColor" type="hidden" value="#9bf0c4">
+		  <button class="custom-color-option" type="button" aria-label="Eigene Farbe auswählen">
+			<span class="custom-color-preview" aria-hidden="true"></span>
 			<span>Eigene Farbe</span>
-		  </label>
+		  </button>
 		</div>
 		<div class="dialog-actions">
 		  <button class="secondary-button" id="cancel-dialog" type="button">Abbrechen</button>
 		  <button class="primary-button" type="submit">Kiste erstellen</button>
 		</div>
 	  </form>
+	</dialog>
+
+	<dialog class="color-dialog" id="color-dialog" aria-labelledby="color-dialog-title">
+	  <div class="color-dialog-content">
+		<div class="color-dialog-heading">
+		  <button class="close-button" id="close-color-dialog" type="button" aria-label="Schließen">×</button>
+		  <h2 id="color-dialog-title">Farben</h2>
+		  <span aria-hidden="true"></span>
+		</div>
+		<p class="color-grid-label">Gitter</p>
+		<div class="custom-color-grid" id="custom-color-grid" role="group" aria-label="Eigene Farbe aus dem Farbgitter auswählen"></div>
+		<div class="color-dialog-selection">
+		  <span class="color-dialog-preview" id="color-dialog-preview" aria-hidden="true"></span>
+		  <span id="color-dialog-value"></span>
+		</div>
+		<div class="dialog-actions">
+		  <button class="secondary-button" id="cancel-color-dialog" type="button">Abbrechen</button>
+		  <button class="primary-button" id="apply-color-dialog" type="button">Farbe übernehmen</button>
+		</div>
+	  </div>
 	</dialog>
 
 	<p class="install-hint" id="install-hint" hidden>Auf iPhone oder iPad: In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.</p>
