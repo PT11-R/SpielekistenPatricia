@@ -29,6 +29,56 @@ let boxes = loadBoxes();
 let currentBoxId;
 let pendingImportBoxes;
 
+const BOX_COLORS = [
+  { name: 'Mint', value: '#9bf0c4' },
+  { name: 'Himmelblau', value: '#71c7ff' },
+  { name: 'Blau', value: '#5687f5' },
+  { name: 'Lila', value: '#a78bfa' },
+  { name: 'Rosa', value: '#f48fb1' },
+  { name: 'Rot', value: '#ff7373' },
+  { name: 'Orange', value: '#ffaa66' },
+  { name: 'Gelb', value: '#f5d76e' },
+  { name: 'Limette', value: '#b8e986' },
+  { name: 'Grün', value: '#5cd6a0' },
+  { name: 'Türkis', value: '#50d6ce' },
+  { name: 'Grau', value: '#a8b1c2' }
+];
+
+function initializeColorPicker(input) {
+  const swatches = input.closest('.color-picker-row').querySelector('.color-swatches');
+  const buttons = BOX_COLORS.map((color) => {
+    const button = document.createElement('button');
+    button.className = 'color-swatch';
+    button.type = 'button';
+    button.style.backgroundColor = color.value;
+    button.setAttribute('aria-label', color.name);
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      input.value = color.value;
+      updateSelectedColor();
+    });
+    swatches.append(button);
+    return { button, color };
+  });
+
+  function updateSelectedColor() {
+    for (const { button, color } of buttons) {
+      button.setAttribute('aria-pressed', String(input.value.toLowerCase() === color.value));
+    }
+  }
+
+  input.addEventListener('input', updateSelectedColor);
+  input.addEventListener('change', updateSelectedColor);
+  updateSelectedColor();
+  return (value) => {
+    input.value = value;
+    updateSelectedColor();
+  };
+}
+
+const setCreateBoxColor = initializeColorPicker(boxColorInput);
+const setEditBoxColor = initializeColorPicker(editBoxColorInput);
+
 function showNotice(message) {
   appNotice.textContent = message;
   appNotice.hidden = false;
@@ -336,7 +386,7 @@ function renderBoxes() {
   addButton.innerHTML = '<span class="add-icon" aria-hidden="true">＋</span><span class="tile-name">Neue Kiste</span>';
   addButton.addEventListener('click', () => {
 	boxForm.reset();
-	boxColorInput.value = '#9bf0c4';
+	setCreateBoxColor('#9bf0c4');
 	createDialog.showModal();
 	boxNameInput.focus();
   });
@@ -440,7 +490,7 @@ document.querySelector('#edit-box-button').addEventListener('click', () => {
   }
 
   editBoxNameInput.value = box.name;
-  editBoxColorInput.value = box.color;
+  setEditBoxColor(box.color);
   editBoxDialog.showModal();
   editBoxNameInput.focus();
 });

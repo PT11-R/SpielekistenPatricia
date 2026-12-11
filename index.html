@@ -94,10 +94,13 @@
 		</div>
 		<label class="field-label" for="edit-box-name">Name der Kiste</label>
 		<input class="text-input" id="edit-box-name" name="boxName" type="text" maxlength="40" required autocomplete="off">
-		<label class="field-label color-label" for="edit-box-color">Farbe für dein Kisten-Icon</label>
+		<p class="field-label color-label">Farbe für dein Kisten-Icon</p>
 		<div class="color-picker-row">
-		  <input id="edit-box-color" name="boxColor" type="color" aria-label="Kistenfarbe auswählen">
-		  <span>Wähle deine Lieblingsfarbe</span>
+		  <div class="color-swatches" role="group" aria-label="Vordefinierte Kistenfarben"></div>
+		  <label class="custom-color-option">
+			<input id="edit-box-color" name="boxColor" type="color">
+			<span>Eigene Farbe</span>
+		  </label>
 		</div>
 		<div class="dialog-actions">
 		  <button class="secondary-button" id="cancel-edit-box" type="button">Abbrechen</button>
@@ -117,10 +120,13 @@
 		</div>
 		<label class="field-label" for="box-name">Name der Kiste</label>
 		<input class="text-input" id="box-name" name="boxName" type="text" maxlength="40" placeholder="z. B. Brettspiele" required autocomplete="off">
-		<label class="field-label color-label" for="box-color">Farbe für dein Kisten-Icon</label>
+		<p class="field-label color-label">Farbe für dein Kisten-Icon</p>
 		<div class="color-picker-row">
-		  <input id="box-color" name="boxColor" type="color" value="#9bf0c4" aria-label="Kistenfarbe auswählen">
-		  <span>Wähle deine Lieblingsfarbe</span>
+		  <div class="color-swatches" role="group" aria-label="Vordefinierte Kistenfarben"></div>
+		  <label class="custom-color-option">
+			<input id="box-color" name="boxColor" type="color" value="#9bf0c4">
+			<span>Eigene Farbe</span>
+		  </label>
 		</div>
 		<div class="dialog-actions">
 		  <button class="secondary-button" id="cancel-dialog" type="button">Abbrechen</button>
